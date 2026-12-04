@@ -11,6 +11,7 @@ class CountryService:
 
         return {
             "code": country["codes"]["alpha_2"] or None,
+            "external_id": country["uuid"],
             "name": country["names"]["common"],
             "official_name": country["names"]["official"],
             "capital": [

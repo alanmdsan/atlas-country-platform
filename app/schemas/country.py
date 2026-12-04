@@ -4,6 +4,7 @@ class CountryResponse(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     code: str | None
+    external_id: str
     name: str
     official_name: str
     capital: list[str]
