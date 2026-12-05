@@ -1,4 +1,5 @@
 from app.database.base import Base
+from decimal import Decimal
 from sqlalchemy import String, Integer, BigInteger, Numeric
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
@@ -20,6 +21,6 @@ class Country(Base):
     subregion: Mapped[str | None] = mapped_column(String(100), nullable=True)
 
     population: Mapped[int] = mapped_column(BigInteger, nullable=False)
-    area: Mapped[float | None] = mapped_column(Numeric(15, 2), nullable=True)
+    area: Mapped[Decimal | None] = mapped_column(Numeric(15, 2), nullable=True)
 
     flag: Mapped[str | None] = mapped_column(String(10), nullable=True)

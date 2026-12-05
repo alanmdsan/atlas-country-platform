@@ -1,7 +1,10 @@
 from pydantic import BaseModel, ConfigDict
 
 class CountryResponse(BaseModel):
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(
+        extra="forbid",
+        from_attributes=True,
+    )
 
     code: str | None
     external_id: str
