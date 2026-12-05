@@ -44,9 +44,7 @@ class CountryService:
 
     # get countries from api
     async def get_countries(self) -> list[dict]:
-        response = await self.api_client.get_countries()
-
-        countries = response["data"]["objects"]
+        countries = await self.api_client.get_countries()
 
         return [
             self.normalize_country(country)
