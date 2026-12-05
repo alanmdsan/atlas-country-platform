@@ -13,7 +13,7 @@ router = APIRouter(
 )
 
 @router.get("/", response_model=PaginatedResponse[CountryResponse])
-async def list_countries(
+def list_countries(
     service: CountryService = Depends(get_country_service),
     search: str | None = None,
     page: int = Query(default=1, ge=1),

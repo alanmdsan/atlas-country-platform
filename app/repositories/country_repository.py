@@ -60,6 +60,11 @@ class CountryRepository:
                 Country.name.ilike(f"%{search}%")
             )
         
-        statement = statement.offset(offset).limit(limit)
+        statement = (
+            statement
+            .order_by(Country.name)
+            .offset(offset)
+            .limit(limit)
+        )
 
         return self.db.scalars(statement).all()

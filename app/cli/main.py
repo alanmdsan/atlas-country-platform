@@ -5,7 +5,13 @@ from app.database.connection import SessionLocal
 from app.repositories.country_repository import CountryRepository
 from app.services.country_service import CountryService
 
-app = typer.Typer()
+app = typer.Typer(
+    no_args_is_help=True,
+)
+
+@app.callback()
+def main():
+    """Atlas Country Platform CLI."""
 
 @app.command()
 def sync_countries():
